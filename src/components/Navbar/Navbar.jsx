@@ -15,6 +15,7 @@ function Navbar() {
 
     if (!trimmedQuery) return;
 
+    setQuery("");
     navigate(`/search?q=${encodeURIComponent(trimmedQuery)}`);
   };
 
@@ -26,7 +27,11 @@ function Navbar() {
           <span>Fronext</span>
         </Link>
 
-        <form className={styles.searchForm} onSubmit={handleSearch}>
+        <form
+          className={styles.searchForm}
+          onSubmit={handleSearch}
+          role="search"
+        >
           <input
             type="search"
             placeholder="Search products..."
@@ -35,7 +40,11 @@ function Navbar() {
             aria-label="Search products"
           />
 
-          <button type="submit" aria-label="Search">
+          <button
+            type="submit"
+            aria-label="Search products"
+            disabled={!query.trim()}
+          >
             <FiSearch />
           </button>
         </form>

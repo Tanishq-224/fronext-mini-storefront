@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { searchProducts } from "../../services/productService";
 import ProductGrid from "../../components/ProductGrid/ProductGrid";
@@ -10,13 +11,23 @@ import styles from "./SearchResults.module.css";
 
 function SearchResults() {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
   const query = searchParams.get("q")?.trim() || "";
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const isPageRefresh =
+    performance.getEntriesByType("navigation")[0]?.type === "reload";
+
   useEffect(() => {
+    if (isPageRefresh) {
+      navigate("/", { replace: true });
+      return;
+    }
+
     let isActive = true;
 
     const fetchResults = async () => {
@@ -52,7 +63,7 @@ function SearchResults() {
     return () => {
       isActive = false;
     };
-  }, [query]);
+  }, [query, isPageRefresh, navigate]);
 
   const retrySearch = async () => {
     try {
@@ -72,6 +83,7 @@ function SearchResults() {
     <main className={styles.page}>
       <section className={styles.heading}>
         <h1>Search Results</h1>
+
         {query && (
           <p>
             Results for <strong>&quot;{query}&quot;</strong>
@@ -80,7 +92,9 @@ function SearchResults() {
       </section>
 
       {!query ? (
-        <p className={styles.empty}>Please enter a product name to search.</p>
+        <p className={styles.empty}>
+          Please enter a product name to search.
+        </p>
       ) : loading ? (
         <Loader />
       ) : error ? (

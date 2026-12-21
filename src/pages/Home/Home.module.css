@@ -1,53 +1,68 @@
 
 .home {
-  width: min(100% - 48px, 1200px);
+  width: min(100% - 64px, 1240px);
   margin-inline: auto;
-  padding-block: clamp(32px, 4vw, 48px) 64px;
+  padding-block: 48px 72px;
 }
 
 .heading {
-  margin-bottom: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 36px;
 }
 
 .heading h1 {
-  margin: 0 0 8px;
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 700;
+  margin: 0;
+  color: #171717;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 750;
   line-height: 1.2;
+  letter-spacing: -1px;
 }
 
 .heading p {
   margin: 0;
-  color: #666;
-  font-size: 16px;
-  line-height: 1.6;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .empty {
-  padding-block: 48px;
+  display: grid;
+  min-height: 280px;
+  place-items: center;
+  padding: 32px;
+  border: 1px dashed #ddd;
+  border-radius: 12px;
+  background: #fafafa;
+  color: #777;
+  font-size: 15px;
   text-align: center;
-  color: #666;
 }
 
 .loadMore {
   display: flex;
   justify-content: center;
-  margin-top: 36px;
+  margin-top: 44px;
 }
 
 .loadMore button {
-  padding: 12px 28px;
-  border: none;
-  border-radius: 6px;
+  min-width: 190px;
+  padding: 13px 28px;
+  border: 1px solid #04b4ef;
+  border-radius: 8px;
   background: #04b4ef;
   color: #fff;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 650;
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.loadMore button:hover {
-  opacity: 0.85;
+.loadMore button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #0398ca;
 }
 
 .loadMore button:disabled {
@@ -58,7 +73,8 @@
 /* 1024px */
 @media (max-width: 1024px) {
   .home {
-    width: min(100% - 40px, 960px);
+    width: min(100% - 48px, 960px);
+    padding-block: 40px 60px;
   }
 }
 
@@ -67,21 +83,21 @@
   .home {
     width: calc(100% - 36px);
   }
+
+  .heading {
+    margin-bottom: 28px;
+  }
 }
 
 /* 600px */
 @media (max-width: 600px) {
   .home {
     width: calc(100% - 32px);
-    padding-block: 28px 48px;
-  }
-
-  .heading {
-    margin-bottom: 24px;
+    padding-block: 30px 48px;
   }
 
   .heading p {
-    font-size: 15px;
+    font-size: 14px;
   }
 }
 
@@ -93,6 +109,10 @@
 
   .heading h1 {
     font-size: 25px;
+  }
+
+  .loadMore {
+    margin-top: 30px;
   }
 
   .loadMore button {
