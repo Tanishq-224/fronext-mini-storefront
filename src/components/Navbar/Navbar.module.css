@@ -1,0 +1,135 @@
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  border-bottom: 1px solid #ededed;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+}
+
+.container {
+  display: flex;
+  width: min(100% - 64px, 1240px);
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-inline: auto;
+}
+
+.logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  color: #151515;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.logo svg {
+  width: 26px;
+  height: 26px;
+  color: #04b4ef;
+}
+
+.searchForm {
+  display: flex;
+  width: min(100%, 520px);
+  height: 46px;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  background: #f8f9fa;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchForm:focus-within {
+  border-color: #04b4ef;
+  box-shadow: 0 0 0 3px rgba(4, 180, 239, 0.1);
+}
+
+.searchForm input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 16px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #222;
+  font-size: 14px;
+}
+
+.searchForm input::placeholder {
+  color: #999;
+}
+
+.searchForm button {
+  display: grid;
+  width: 50px;
+  flex-shrink: 0;
+  place-items: center;
+  border: none;
+  background: #04b4ef;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.searchForm button:hover {
+  background: #0398ca;
+}
+
+.searchForm button svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* 1024px */
+@media (max-width: 1024px) {
+  .container {
+    width: min(100% - 48px, 960px);
+    gap: 28px;
+  }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+  .container {
+    gap: 20px;
+  }
+
+  .searchForm {
+    max-width: 380px;
+  }
+}
+
+/* 600px */
+@media (max-width: 600px) {
+  .container {
+    min-height: auto;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-block: 14px;
+  }
+
+  .searchForm {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* 480px */
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+}
